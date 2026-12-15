@@ -1,0 +1,305 @@
+/* ==========================================================================
+   Technical Skills
+   ========================================================================== */
+
+.skills-section {
+  position: relative;
+  padding: var(--section-spacing) 0;
+  scroll-margin-top: calc(var(--nav-height) + 1.25rem);
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* --------------------------------------------------------------------------
+   Skill Category Card
+   -------------------------------------------------------------------------- */
+
+.skill-card {
+  --skill-fade: calc(var(--rotation-time) * .5);
+  --skill-fade-out: opacity calc(var(--rotation-time) * .28) calc(var(--rotation-time) * .32);
+  min-width: 0;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow-wrap: anywhere;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--skill-fade), box-shadow var(--skill-fade), background-color var(--skill-fade);
+}
+
+.venus-card-carousel-slide[aria-hidden="false"] .skill-card {
+  border-color: var(--border-accent);
+  box-shadow: 0 12px 32px rgba(26, 92, 178, .14);
+}
+
+.venus-card-carousel-slide[aria-hidden="true"] .skill-card {
+  background: var(--bg-surface-hover);
+}
+
+.venus-card-carousel-slide[aria-hidden="true"] .skill-card > * {
+  opacity: 0;
+}
+
+/* Keep the outgoing text visible until the next card moves in front. */
+.venus-card-carousel-slide[aria-hidden="true"] .skill-badges-wrap,
+.venus-card-carousel-slide[aria-hidden="true"]:not([data-side]) .skill-card-top {
+  transition: var(--skill-fade-out);
+}
+
+/* Only the exposed ends of the two neighbouring cards have room for a label. */
+@container (min-width: 720px) {
+  .venus-card-carousel-slide[data-side] .skill-card-top {
+    --peek: calc(var(--card-width) * .55 - var(--radius) * .475);
+    opacity: .65;
+    border-color: transparent;
+    transform: translate(var(--peek), 36px);
+  }
+
+  .venus-card-carousel-slide[data-side="left"] .skill-card-top {
+    transform: translate(calc(-1 * var(--peek)), 36px);
+  }
+}
+
+@container (width < 720px) {
+  .venus-card-carousel-slide[aria-hidden="true"] .skill-card-top {
+    transition: var(--skill-fade-out);
+  }
+}
+
+.skill-card:hover .skill-icon-wrap {
+  transform: scale(1.08) translateY(-1px);
+  box-shadow: 0 0 16px var(--accent-primary-dim);
+}
+
+.skill-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: transform var(--rotation-time) cubic-bezier(.5, 0, .13, 1), opacity var(--skill-fade), border-color var(--skill-fade);
+}
+
+.skill-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background-color: var(--accent-primary-dim);
+  color: var(--accent-primary);
+  flex-shrink: 0;
+  transition: transform var(--transition-interaction), box-shadow var(--transition-interaction);
+}
+
+.skill-icon-wrap svg {
+  width: 20px;
+  height: 20px;
+}
+
+.skill-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.015em;
+}
+
+/* --------------------------------------------------------------------------
+   Technology Badges / Chips
+   -------------------------------------------------------------------------- */
+
+.skill-badges-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  align-items: center;
+  transition: opacity var(--skill-fade);
+}
+
+.skill-badge {
+  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.38rem 0.75rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: transform var(--transition-interaction), border-color var(--transition-interaction), background-color var(--transition-interaction), color var(--transition-interaction), box-shadow var(--transition-interaction);
+  cursor: default;
+}
+
+.skill-badge:hover {
+  background-color: var(--accent-primary-dim);
+  border-color: var(--border-accent);
+  color: var(--accent-primary);
+  transform: var(--hover-lift-xs);
+  box-shadow: 0 0 10px rgba(34, 184, 240, 0.18);
+}
+
+.skill-card.is-center-card {
+  cursor: pointer;
+}
+
+.skill-card.is-center-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(26, 92, 178, .18);
+}
+
+.skill-card.is-center-card:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.venus-skill-modal {
+  margin: auto;
+  padding: 0;
+  width: min(34rem, 92vw);
+  max-height: 86dvh;
+  overflow: auto;
+  border: 1px solid var(--border-medium);
+  border-radius: 18px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 24px 60px rgba(8, 23, 56, .28);
+}
+
+.venus-skill-modal::backdrop {
+  background: rgba(6, 20, 46, .62);
+  backdrop-filter: blur(4px);
+}
+
+.venus-skill-modal-body {
+  padding: clamp(20px, 4vw, 30px);
+  display: grid;
+  gap: 18px;
+}
+
+.venus-skill-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.venus-skill-modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.venus-skill-modal-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent-primary);
+}
+
+.venus-skill-modal-title-group h2 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.venus-skill-modal-close {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: border-color .2s ease, color .2s ease;
+}
+
+.venus-skill-modal-close:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.venus-skill-modal-subtitle {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.venus-skill-modal-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.venus-skill-modal-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--border-accent);
+  border-radius: 10px;
+  background: var(--accent-primary-dim);
+  color: var(--accent-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.venus-skill-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.venus-skill-modal-done {
+  padding: 0.5rem 1.2rem;
+  border: 1px solid var(--border-medium);
+  border-radius: 10px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.venus-skill-modal-done:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 768px) {
+  .skill-card {
+    padding: 1.4rem 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .skill-card {
+    padding: 18px 12px;
+  }
+
+  .skill-card-top { gap: 8px; }
+  .skill-card-title { font-size: 0.95rem; }
+  .skill-icon-wrap { width: 36px; height: 36px; }
+  .skill-badges-wrap { gap: 6px; }
+  .skill-badge {
+    font-size: 0.78rem;
+    padding: 0.32rem 0.65rem;
+  }
+}

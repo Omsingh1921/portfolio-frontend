@@ -1,0 +1,109 @@
+.venus-card-carousel {
+  container-type: inline-size;
+  isolation: isolate;
+}
+
+.venus-card-carousel-stage {
+  --card-width: min(84cqi, max(48cqi, 26rem));
+  --radius: min(32cqi, 59cqi - var(--card-width) / 2);
+  perspective: calc(3.25 * var(--radius));
+  transform-style: preserve-3d;
+  display: grid;
+  grid-template-columns: var(--card-width);
+  justify-content: center;
+  touch-action: pan-y pinch-zoom;
+  pointer-events: none;
+}
+
+/* Sharing a grid cell keeps the row as tall as the largest card.
+   Counter-rotate each face so the text stays upright around the circle. */
+.venus-card-carousel-slide {
+  grid-area: 1 / 1;
+  display: grid;
+  min-width: 0;
+  position: relative;
+  transform:
+    translateZ(calc(-1 * var(--radius)))
+    rotateY(var(--angle))
+    translateZ(var(--radius))
+    rotateY(calc(-1 * var(--angle)));
+  transition: transform var(--rotation-time) cubic-bezier(.5, 0, .13, 1);
+}
+
+.venus-card-carousel-slide[data-active="true"] {
+  z-index: 4;
+  pointer-events: auto;
+}
+
+.venus-card-carousel-slide[data-side] {
+  z-index: 2;
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.venus-card-carousel-slide[data-side] > *:not(.venus-carousel-side-trigger):not(.venus-carousel-preview) {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.venus-card-carousel-slide[aria-hidden="true"]:not([data-side]) {
+  pointer-events: none;
+}
+
+.venus-carousel-side-trigger,
+.venus-carousel-preview {
+  pointer-events: auto;
+}
+
+.venus-carousel-side-trigger {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.venus-carousel-side-trigger:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: -3px;
+}
+
+.venus-carousel-preview {
+  position: absolute;
+  inset-block: 0;
+  z-index: 6;
+  /* Exposed width at 72 degrees, before perspective scales the slide. */
+  width: min(100%, calc(.951 * var(--radius) - .106 * var(--card-width) + 40px));
+  overflow: hidden;
+  border-radius: 16px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+[data-side="left"] .venus-carousel-preview { left: 0; }
+[data-side="right"] .venus-carousel-preview { right: 0; }
+
+.venus-carousel-preview:is(:hover, :focus-visible) {
+  color: var(--accent-primary);
+}
+
+.venus-carousel-preview:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: -3px;
+}
+
+.venus-card-carousel-stage:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 6px;
+  border-radius: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .venus-card-carousel-slide[aria-hidden="true"] { visibility: hidden; }
+}

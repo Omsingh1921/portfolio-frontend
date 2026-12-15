@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 182" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="wash" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#92bbff" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#c1dbff" stop-opacity=".05"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#wash)" d="M1220 182C1432 54 1414 194 1557 53Q1624 0 1672 0V182Z"/>
+  <path fill="url(#wash)" opacity=".44" d="M0 1C122 22 111 100 253 134Q320 153 391 182H0Z"/>
+  <path fill="url(#wash)" d="M0 84C98 62 180 138 360 182H0Z"/>
+  <path fill="url(#wash)" opacity=".65" d="M0 107C93 68 199 140 280 182H0Z"/>
+</svg>

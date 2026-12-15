@@ -1,0 +1,545 @@
+/* ==========================================================================
+   BENTO GRID ENGINEERING & ARCHITECTURE STYLES
+   Inspired by @echo__builds, @sl_tech_journal, & @the_prav_ai
+   ========================================================================== */
+
+.bento-section {
+  padding: clamp(4.5rem, 7vw, 6.5rem) 0;
+  position: relative;
+  background: var(--bg-primary, #080B12);
+}
+
+/* --------------------------------------------------------------------------
+   BENTO GRID LAYOUT
+   -------------------------------------------------------------------------- */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+/* Base Card Wrapper with Mouse Spotlight */
+.bento-card-wrapper {
+  position: relative;
+  border-radius: 14px;
+  background: #0E1422;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 260ms ease;
+}
+
+.bento-card-wrapper:hover {
+  transform: translateY(-4px);
+  border-color: rgba(34, 184, 240, 0.35);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5),
+              0 0 24px rgba(34, 184, 240, 0.12);
+}
+
+/* Mouse-Tracking Spotlight Border Layer */
+.bento-spotlight-border {
+  position: absolute;
+  inset: -1px;
+  border-radius: 14px;
+  pointer-events: none;
+  background: radial-gradient(
+    200px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(34, 184, 240, 0.45),
+    transparent 75%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+  z-index: 1;
+}
+
+.bento-card-wrapper:hover .bento-spotlight-border {
+  opacity: 1;
+}
+
+.bento-card-inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   TILE SIZING & SPANS
+   -------------------------------------------------------------------------- */
+.bento-tile-featured {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.bento-tile-telemetry {
+  grid-column: span 1;
+}
+
+.bento-tile-leetcode {
+  grid-column: span 1;
+}
+
+.bento-tile-pipeline {
+  grid-column: span 2;
+}
+
+.bento-tile-security {
+  grid-column: span 1;
+}
+
+.bento-tile-react {
+  grid-column: span 1;
+}
+
+/* --------------------------------------------------------------------------
+   SHARED BENTO CARD ELEMENTS
+   -------------------------------------------------------------------------- */
+.bento-tile-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.65rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #94A3B8;
+  margin-bottom: 1.15rem;
+  width: fit-content;
+}
+
+.bento-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.bento-pulse-dot.neon-cyan {
+  background: #22B8F0;
+  box-shadow: 0 0 8px #22B8F0;
+}
+
+.bento-pulse-dot.neon-amber {
+  background: #F59E0B;
+  box-shadow: 0 0 8px #F59E0B;
+}
+
+.bento-pulse-dot.neon-purple {
+  background: #8B5CF6;
+  box-shadow: 0 0 8px #8B5CF6;
+}
+
+.bento-pulse-dot.neon-green {
+  background: #10B981;
+  box-shadow: 0 0 8px #10B981;
+}
+
+.bento-pulse-dot.neon-blue {
+  background: #3B82F6;
+  box-shadow: 0 0 8px #3B82F6;
+}
+
+.bento-pulse-dot.online {
+  background: #10B981;
+  box-shadow: 0 0 8px #10B981;
+}
+
+.bento-pulse-dot.offline {
+  background: #EF4444;
+  box-shadow: 0 0 8px #EF4444;
+}
+
+.bento-tile-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.6rem;
+}
+
+.bento-tile-desc {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #94A3B8;
+  margin: 0 0 1.25rem;
+}
+
+.bento-inline-code {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.82rem;
+  color: #22B8F0;
+  background: rgba(34, 184, 240, 0.1);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   CODE PREVIEW BOX
+   -------------------------------------------------------------------------- */
+.bento-code-box {
+  background: #080B12;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+
+.bento-code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.85rem;
+  background: #0B0E16;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.bento-window-dots {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.bento-window-dots .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.bento-window-dots .dot.red { background: #EF4444; }
+.bento-window-dots .dot.yellow { background: #F59E0B; }
+.bento-window-dots .dot.green { background: #10B981; }
+
+.bento-code-filename {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  color: #94A3B8;
+}
+
+.bento-copy-btn {
+  padding: 0.2rem 0.55rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #CBD5E1;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+
+.bento-copy-btn:hover {
+  background: rgba(34, 184, 240, 0.2);
+  color: #FFFFFF;
+}
+
+.bento-code-pre {
+  margin: 0;
+  padding: 1rem;
+  overflow-x: auto;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #E2E8F0;
+}
+
+.bento-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: auto;
+}
+
+.bento-tag {
+  padding: 0.25rem 0.6rem;
+  background: rgba(34, 184, 240, 0.08);
+  border: 1px solid rgba(34, 184, 240, 0.25);
+  color: #22B8F0;
+  border-radius: 4px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   TELEMETRY TILE
+   -------------------------------------------------------------------------- */
+.bento-tile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bento-ping-btn {
+  padding: 0.2rem 0.6rem;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #10B981;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+
+.bento-ping-btn.pinging {
+  transform: rotate(180deg);
+}
+
+.bento-telemetry-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.bento-metric-hero {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.bento-metric-number {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #10B981;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.bento-metric-unit {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #64748B;
+}
+
+.bento-metric-hero.amber .bento-metric-number {
+  color: #F59E0B;
+}
+
+.bento-telemetry-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.75rem;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.bento-tel-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+}
+
+.bento-tel-key {
+  color: #64748B;
+}
+
+.bento-tel-val {
+  color: #E2E8F0;
+  font-family: var(--font-mono, monospace);
+  font-weight: 600;
+}
+
+.bento-tile-footer-note {
+  font-size: 0.72rem;
+  color: #64748B;
+  margin-top: auto;
+  line-height: 1.4;
+}
+
+/* --------------------------------------------------------------------------
+   LEETCODE TILE
+   -------------------------------------------------------------------------- */
+.bento-leetcode-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.bento-leetcode-desc {
+  font-size: 0.84rem;
+  color: #94A3B8;
+  line-height: 1.5;
+  margin: 0 0 1rem;
+}
+
+.bento-dsa-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: auto;
+}
+
+.dsa-pill {
+  padding: 0.2rem 0.55rem;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  color: #FBBF24;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   PIPELINE TILE
+   -------------------------------------------------------------------------- */
+.bento-pipeline-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 0 0 1.25rem;
+}
+
+.bento-pipeline-flow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.pipeline-step {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 0.85rem;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  min-width: 110px;
+}
+
+.step-num {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: #8B5CF6;
+  margin-bottom: 0.25rem;
+}
+
+.step-name {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.step-sub {
+  font-size: 0.68rem;
+  color: #64748B;
+  margin-top: 0.15rem;
+}
+
+.pipeline-arrow {
+  color: rgba(255, 255, 255, 0.25);
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   SECURITY & REACT TILES
+   -------------------------------------------------------------------------- */
+.bento-tile-sub-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 0 0 0.5rem;
+}
+
+.bento-tile-sub-desc {
+  font-size: 0.84rem;
+  color: #94A3B8;
+  line-height: 1.5;
+  margin: 0 0 1rem;
+}
+
+.bento-check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  color: #CBD5E1;
+}
+
+.bento-check-list li::before {
+  content: '✓';
+  color: #10B981;
+  font-weight: 900;
+  margin-right: 0.5rem;
+}
+
+.bento-react-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.react-metric-box {
+  display: flex;
+  flex-direction: column;
+  padding: 0.65rem 0.5rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+  text-align: center;
+}
+
+.metric-bold {
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #38BDF8;
+}
+
+.metric-label {
+  font-size: 0.65rem;
+  color: #64748B;
+  margin-top: 0.15rem;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVENESS
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .bento-tile-featured {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+  .bento-tile-pipeline {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 680px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+  .bento-tile-featured,
+  .bento-tile-pipeline,
+  .bento-tile-telemetry,
+  .bento-tile-leetcode,
+  .bento-tile-security,
+  .bento-tile-react {
+    grid-column: span 1;
+    grid-row: auto;
+  }
+  .bento-pipeline-flow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .pipeline-arrow {
+    display: none;
+  }
+}

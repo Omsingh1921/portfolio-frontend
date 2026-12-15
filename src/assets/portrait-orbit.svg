@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 715 540" fill="none">
+  <defs>
+    <linearGradient id="line" x1="118" y1="472" x2="689" y2="304" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2880ff" stop-opacity="0"/>
+      <stop offset=".28" stop-color="#629eff" stop-opacity=".54"/>
+      <stop offset=".74" stop-color="#cce5ff"/>
+      <stop offset=".81" stop-color="#e5f5ff"/>
+      <stop offset=".85" stop-color="#0096ff"/>
+      <stop offset="1" stop-color="#3686ff"/>
+    </linearGradient>
+    <linearGradient id="light" x1="554" y1="377" x2="688" y2="295" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".35" stop-color="white"/>
+      <stop offset=".85" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="283" x2="0" y2="337" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset="1" stop-color="white"/>
+    </linearGradient>
+    <mask id="tip">
+      <rect width="715" height="540" fill="url(#fade)"/>
+    </mask>
+    <path id="sweep" d="M107 474C230 509 470 452 591 396 693 350 724 304 648 283"/>
+  </defs>
+  <g mask="url(#tip)">
+    <use href="#sweep" stroke="url(#light)" stroke-width="5.5"/>
+    <use href="#sweep" stroke="url(#line)" stroke-width="1.9"/>
+  </g>
+</svg>
