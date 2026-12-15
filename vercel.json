@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!api/|uploads/|assets/|photo/|projects/|resume/|.*\\..*).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import {
   getAdminDashboardPhoto,
   updateAdminDashboardPhoto,
   updateAdminDashboardPhotoUrl,
+  resolveBackendMediaUrl,
 } from '../services/api'
 
 const ALLOWED_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp', '.gif']
@@ -138,8 +139,10 @@ export default function AdminPhotoManager({ showToast }) {
     }
   }
 
+  const resolvedPhotoUrl = resolveBackendMediaUrl(photo?.photoUrl)
+  const resolvedViewUrl = resolveBackendMediaUrl(photo?.viewUrl)
   const currentSrc = photo
-    ? `${photo.viewUrl || photo.photoUrl}?v=${cacheNonce}`
+    ? `${resolvedViewUrl || resolvedPhotoUrl}?v=${cacheNonce}`
     : ''
 
   return (
@@ -191,9 +194,9 @@ export default function AdminPhotoManager({ showToast }) {
               src={currentSrc}
               alt="Current dashboard portrait"
               onError={(e) => {
-                if (photo.photoUrl && e.currentTarget.dataset.fallbackApplied !== '1') {
+                if (resolvedPhotoUrl && e.currentTarget.dataset.fallbackApplied !== '1') {
                   e.currentTarget.dataset.fallbackApplied = '1'
-                  e.currentTarget.src = photo.photoUrl
+                  e.currentTarget.src = resolvedPhotoUrl
                 }
               }}
               style={{

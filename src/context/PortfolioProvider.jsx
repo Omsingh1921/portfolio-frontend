@@ -1,30 +1,31 @@
 import { useState, useEffect } from 'react'
 import { personalDetails, problemSolving } from '../data/portfolioData'
-import { getProfile, getPublicResume, getDashboardPhoto } from '../services/api'
+import { getProfile, getPublicResume, getDashboardPhoto, resolveBackendMediaUrl } from '../services/api'
 import { PortfolioContext } from './PortfolioContext'
 
 function mergeProfileData(apiData, activeResume, dashboardPhoto) {
-  const dynamicPhotoUrl = dashboardPhoto?.photoUrl || apiData?.profilePhoto || null
+  const dynamicPhotoUrl = resolveBackendMediaUrl(dashboardPhoto?.photoUrl || apiData?.profilePhoto || null)
 
   if (!apiData) {
     return {
       profile: {
         ...personalDetails,
         profilePhoto: dynamicPhotoUrl || personalDetails.profilePhoto,
-        resumeUrl: activeResume?.fileUrl || activeResume?.downloadUrl || personalDetails.resumeUrl,
+        resumeUrl: resolveBackendMediaUrl(activeResume?.fileUrl || activeResume?.downloadUrl) || personalDetails.resumeUrl,
       },
       leetcodeStats: problemSolving,
       isDynamic: Boolean(activeResume || dashboardPhoto),
     }
   }
 
-  const resolvedResumeUrl =
+  const resolvedResumeUrl = resolveBackendMediaUrl(
     activeResume?.downloadUrl ||
     activeResume?.fileUrl ||
     apiData.resumeDetails?.downloadUrl ||
     apiData.resumeDetails?.fileUrl ||
     apiData.resumeUrl ||
     personalDetails.resumeUrl
+  )
 
   const mergedProfile = {
     ...personalDetails,

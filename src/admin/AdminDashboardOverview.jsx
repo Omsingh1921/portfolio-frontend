@@ -4,6 +4,7 @@ import {
   getAdminContacts,
   updateAdminContactStatus,
   getAdminDashboardPhoto,
+  resolveBackendMediaUrl,
 } from '../services/api'
 
 export default function AdminDashboardOverview({ onNavigate, showToast }) {
@@ -210,14 +211,15 @@ export default function AdminDashboardOverview({ onNavigate, showToast }) {
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginTop: '0.65rem' }}>
             {(dashboardPhoto?.viewUrl || dashboardPhoto?.photoUrl) && (
               <img
-                src={`${dashboardPhoto.viewUrl || dashboardPhoto.photoUrl}${
+                src={`${resolveBackendMediaUrl(dashboardPhoto.viewUrl || dashboardPhoto.photoUrl)}${
                   dashboardPhoto.updatedAt ? `?v=${encodeURIComponent(dashboardPhoto.updatedAt)}` : ''
                 }`}
                 alt="Dashboard portrait thumbnail"
                 onError={(e) => {
-                  if (dashboardPhoto.photoUrl && e.currentTarget.dataset.fallbackApplied !== '1') {
+                  const fallbackSrc = resolveBackendMediaUrl(dashboardPhoto.photoUrl)
+                  if (fallbackSrc && e.currentTarget.dataset.fallbackApplied !== '1') {
                     e.currentTarget.dataset.fallbackApplied = '1'
-                    e.currentTarget.src = dashboardPhoto.photoUrl
+                    e.currentTarget.src = fallbackSrc
                   }
                 }}
                 style={{

@@ -4,9 +4,24 @@ import {
   projects as fallbackProjects,
 } from '../data/portfolioData'
 
-const API_BASE = '/api/v1'
-const ADMIN_BASE = '/api/v1/admin'
+const BACKEND_ORIGIN = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '')
+const API_BASE = `${BACKEND_ORIGIN}/api/v1`
+const ADMIN_BASE = `${BACKEND_ORIGIN}/api/v1/admin`
 const TIMEOUT_MS = 8000
+
+/**
+ * Resolves backend-hosted URLs (/uploads/**, /api/v1/**) against VITE_API_BASE_URL
+ * in deployed environments while leaving static frontend paths (/photo/**, /projects/**) local.
+ */
+export function resolveBackendMediaUrl(url) {
+  if (!url || typeof url !== 'string') return url
+  const trimmed = url.trim()
+  if (!trimmed || /^https?:\/\//i.test(trimmed)) return trimmed
+  if (BACKEND_ORIGIN && (trimmed.startsWith('/uploads/') || trimmed.startsWith('/api/'))) {
+    return `${BACKEND_ORIGIN}${trimmed}`
+  }
+  return trimmed
+}
 
 let latestLatencyData = {
   latencyMs: 8,
@@ -210,7 +225,7 @@ function mapBackendProject(bp) {
     (enrichment?.images || []).map((img) => [img.src, img])
   )
 
-  const screenshotUrls = toNormalizedStringList(bp.screenshots)
+  const screenshotUrls = toNormalizedStringList(bp.screenshots).map(resolveBackendMediaUrl)
   const mappedImages = screenshotUrls.map((url, idx) => {
     const meta = staticMetaBySrc.get(url)
     return {
@@ -225,7 +240,7 @@ function mapBackendProject(bp) {
     }
   })
 
-  const videoUrls = toNormalizedStringList(bp.videoUrl)
+  const videoUrls = toNormalizedStringList(bp.videoUrl).map(resolveBackendMediaUrl)
 
   return {
     id: bp.id,
@@ -237,8 +252,8 @@ function mapBackendProject(bp) {
     featured: Boolean(bp.featured),
     displayOrder: bp.displayOrder ?? 0,
     technologies: toNormalizedStringList(bp.technologies),
-    imageUrl: bp.imageUrl || null,
-    thumbnailUrl: bp.thumbnailUrl || bp.imageUrl || null,
+    imageUrl: resolveBackendMediaUrl(bp.imageUrl) || null,
+    thumbnailUrl: resolveBackendMediaUrl(bp.thumbnailUrl || bp.imageUrl) || null,
     videoUrl: videoUrls[0] || null,
     videoUrls,
     screenshots: screenshotUrls,

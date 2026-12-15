@@ -4,6 +4,7 @@ import {
   uploadAdminResume,
   replaceAdminResume,
   deleteAdminResume,
+  resolveBackendMediaUrl,
 } from '../services/api'
 
 export default function AdminResumeManager({ showToast }) {
@@ -184,7 +185,7 @@ export default function AdminResumeManager({ showToast }) {
 
             <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
               <a
-                href={resume.downloadUrl || '/api/v1/resume/download'}
+                href={resolveBackendMediaUrl(resume.downloadUrl || '/api/v1/resume/download')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="admin-btn admin-btn-secondary admin-btn-sm"
